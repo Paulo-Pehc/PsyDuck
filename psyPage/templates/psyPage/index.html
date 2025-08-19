@@ -1,0 +1,46 @@
+{% extends "global/default_page.html" %}
+{% load static %}
+
+{% block css_plus %}
+    <link type="text/css" rel="stylesheet" href="{% static 'global/css/home_style.css' %}">
+{% endblock css_plus %}
+
+
+{% block page_content %}
+    <h1>Seus testes</h1>
+        <section id="form-nav-area">
+            <section class="form-nav-left">
+                <h2>Últimos resultados</h3>
+            </section>
+            <section class="form-nav-mid">
+                <section id="form-nav-qst1" class="form-nav-qst">
+                    <img id="qst-img-1" class="qst-img" src="{% static 'global/images/tres_pontos.png' %}"/>
+                </section>
+                <section id="form-nav-qst2" class="form-nav-qst">
+                    <img id="qst-img-2" class="qst-img" src="{% static 'global/images/tres_pontos.png' %}"/>
+                </section>
+                <section id="form-nav-qst3" class="form-nav-qst">
+                    <img id="qst-img-3" class="qst-img" src="{% static 'global/images/tres_pontos.png' %}"/>
+                </section>
+            </section>
+            <section class="form-nav-right">
+                <h2>Bloqueado</h2>
+                <h4>11h 40min</h4>
+            </section>
+        </section>
+        <form id="main-form" method="POST">
+            {% csrf_token %}
+            <section id="form-area">
+
+            </section> 
+        </form>
+{% endblock page_content %}
+
+
+{% block js_plus %}
+    <script>
+        let perguntas = '{{lista_js|escapejs}}';
+        let alternativas = '{{lista_js_alt|escapejs}}';
+        let img_confirma = "{% static 'global/images/confirma.png' %}";
+    </script>
+{% endblock js_plus %}

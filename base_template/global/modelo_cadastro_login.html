@@ -1,0 +1,67 @@
+{% include "global/partials/messages.html" %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'global/css/tela_inicial.css' %}">
+    {% block extra_css %}{% endblock extra_css %}
+</head>
+<body>
+    <figure class="logo">
+        <img src="{% static 'global/images/logo_entrada.png' %}" class="logo_imagem"/>
+    </figure>
+    <main class="content">
+        
+        <div class="botoes_navegacao">
+            <button class="button_voltar">
+                <picture>
+                   <img src="{% static "global/images/btVoltar.png" %}" alt=""> 
+                </picture>
+                <span class="divider_button"></span>
+                {% block url_directionA %}
+                    <a href="#">Voltar</a>
+                {% endblock url_directionA %}
+            </button>
+
+            <button class="button_login">
+                {% block url_directionB %}
+                    <a href="#">Login</a>
+                {% endblock url_directionB %}
+                <span class="divider_button"></span>
+                <picture>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M6.854 4.146a.5.5 0 0 0-.708.708L9.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5z"/>
+                    </svg>
+                </picture>
+            </button>
+        </div>
+
+        {% block header_title %}
+        
+        {% endblock header_title %}
+
+        {% block content %}
+            
+        {% endblock content %}
+    </main>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach((msg) => {
+            setTimeout(() => {
+                msg.classList.add('fade-out');
+                setTimeout(() => {
+                msg.remove();  // remove do DOM após fade-out
+                }, 500); // tempo de animação
+            }, 4000); // exibe por 4 segundos
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{%include  "global/partials/messages.html" %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link type="text/css" rel="stylesheet" href="{% static 'global/css/default_style.css' %}">
+    {% block css_plus %}{% endblock css_plus %}
+    
+    <script src="{% static 'global/javascript/progressbar.js' %}" defer></script>
+
+    <script src="{% static 'global/javascript/openform.js'%}" defer> </script>
+</head>
+<body>
+    <header>
+        <figure class="logo-header-area">
+            <a href="{% url 'psyPage:index' %}"><img class="logo-header" src="{% static 'global/images/logo-nav.png' %}"/></a>
+        </figure>
+        <section class="progress-header-area">
+            <section class="progress-bar" data-xp="{{user.xp}}">
+                <section class="progress-bar-fill"></section>
+            </section>
+            <section class="progress-text-area">
+                <h3>{{user.nivel}}</h3>
+            </section>
+        </section>
+        <nav class="nav-header-area">
+            <figure>
+                <img src="{% static 'global/images/calendario_v2.png' %}"/>
+            </figure>
+            <section class="star-header-area">
+                <img class="star-img" src="{% static 'global/images/star.png' %}"/>
+                <h4>{{user.xp}}</h4>
+            </section>
+            <figure class="profile-header-area">
+                {% if user.picture %}
+                        <a class="profile-header-a" href="{% url 'psyPage:tela_perfil' %}">
+                            <img src="{{user.picture.url}}" alt="Imagem de usuário" class="profile-header"/>
+                        </a>
+                {% else %}
+                    <a href="{% url 'psyPage:tela_perfil' %}">
+                        <img class="profile-header" src="{% static 'global/images/profile.png' %}"/>
+                    </a>
+                {% endif %}
+            </figure>
+        </nav>
+    </header>
+    <section class="page-content">
+    {% block page_content %}
+    {% endblock page_content %}
+    </section>
+    <footer>
+        <section class="footer-left-area">
+            <h1>Entre em contato</h1>
+            <section class="footer-icons-row">
+                <section class="footer-icons-group">
+                    <img class="footer-icon" src="{% static 'global/images/youtube_icon.png' %}"/>
+                    <img class="footer-icon" src="{% static 'global/images/instagram_icon.png' %}"/>
+                    <img class="footer-icon" src="{% static 'global/images/facebook_icon.png' %}"/>
+                    <img class="footer-icon" src="{% static 'global/images/email_icon.png' %}"/>
+                </section>
+                <section class="footer-whatsapp-group">
+                    <img class="whatsapp-icon" src="{% static 'global/images/whatsapp_icon.png' %}"/>
+                    <h4>+55 11 9000-0000</h4>
+                </section>
+            </section>
+            <h3>Responsáveis pelo desenvolvimento</h3>
+            <h5>Daniel - Guilherme - Kaiqui - Paulo - Vitor</h5>
+        </section>
+        <section class="footer-right-area">
+            <h5>Perfil</h5>
+            <h5>Configurações</h5>
+            <h5>Agendamento</h5>
+            <h5>Testes realizados</h5>
+            <h5>Nível atual</h5>
+        </section>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach((msg) => {
+            setTimeout(() => {
+                msg.classList.add('fade-out');
+                setTimeout(() => {
+                msg.remove();  // remove do DOM após fade-out
+                }, 500); // tempo de animação
+            }, 4000); // exibe por 4 segundos
+            });
+        });
+
+        let nivel = "{{user.nivel|escapejs}}"
+        let xp = "{{user.xp|escapejs}}"
+    </script>
+    {% block js_plus %}
+    {% endblock js_plus %}
+</body>
+</html>

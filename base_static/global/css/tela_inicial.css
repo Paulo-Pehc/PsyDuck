@@ -1,0 +1,189 @@
+body,html{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: rgba(165, 134, 94, 1);
+    font-family: 'Inter', sans-serif;
+}
+
+.logo{
+    margin: auto;
+    text-align: center;
+}
+
+.logo_imagem{
+    padding-top: 60px;
+}
+
+.content{
+    width: 100%;
+    max-width: 1130px;
+    max-height: 1100px;
+    height: 100%;
+    background-color: rgba(241, 250, 238, 1);
+    margin: auto;
+    margin-bottom: 100px;
+    border-radius: 80px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+}
+
+.title_header{
+    color: rgba(165, 134, 94, 1);
+    padding-top: 30px;
+    text-transform: uppercase;
+    font-size: 25px;
+}
+
+
+.content_group{
+    padding-bottom: 30px;
+}
+
+.inicial_info{
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.cadastro_info{
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+.cadastro_info a{
+    text-decoration: none;
+    color: rgba(165, 134, 94, 1);
+}
+
+.cadastro_info a:hover{
+    text-decoration: underline;
+}
+
+
+.button_action{
+    margin-top: 50px;
+}
+
+.button-select{
+    width: 320px;
+    height: 67px;
+    background-color:  rgba(165, 134, 94, 1);
+    border-radius: 16px;
+    border: none;
+    
+}
+
+.button-select a{
+    text-decoration: none;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: white;
+}
+
+
+.button-select2{
+    width: 320px;
+    height: 67px;
+    background-color:  rgba(165, 134, 94, 1);
+    margin-bottom: 30px;
+    border-radius: 16px;
+    border: none;
+}
+
+.button-select2 a{
+    text-decoration: none;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: white;
+    
+}
+
+.divider {
+  display: flex;
+  width: 320px;
+  margin: 20px auto;
+  align-items: center;
+  text-align: center;
+  color: #333;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #333;
+  margin: 0 10px;
+}
+
+
+
+.button-select:hover{
+  transform: scale(0.95);
+    background-color: rgba(165, 134, 85, 1);
+}
+
+.button-select2:hover{
+  transform: scale(0.95);
+    background-color: rgba(165, 134, 85, 1);
+}
+
+.button-select a:hover{
+    color: black;
+}
+
+.button-select2 a:hover{
+    color: black;
+}
+
+
+
+.message {
+    max-width:300px ;
+    width: 100%;
+    height: 80px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    position: fixed;
+    animation: fadein 0.5s, fadeout 0.5s 4s;
+    color: white;
+
+  }
+  .message.success {
+  background: rgba(0, 255, 0, 0.3);
+  border: 1px solid rgba(0, 255, 0, 90%);
+}
+
+.message.error {
+  background: rgba(255, 0, 0, 0.3);
+  border: 1px solid rgba(255, 0, 0, 90%);
+}
+
+.message.warning {
+  background: rgba(255, 255, 0, 0.3);
+  border: 1px solid rgba(255, 255, 0, 90%);
+}
+
+.message.info {
+  background: rgba(0, 0, 255, 0.3);
+  border: 1px solid rgba(0, 0, 255, 0.3);
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeout {
+  from { opacity: 1; }
+  to { opacity: 0; display: none; }
+}
+
+

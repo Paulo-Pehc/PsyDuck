@@ -1,0 +1,90 @@
+{% extends "global/default_page.html" %}
+{% load static %}
+
+{% block css_plus %}
+   <link rel="stylesheet" href="{% static 'psyPage/css/perfil.css' %}">
+{% endblock css_plus %}
+
+{% block page_content %}
+<div class="button_voltar_content">
+  <a href="{% url "psyPage:index" %}" class="button_voltar">Voltar</a>
+</div>
+
+<form class="form-edicao" method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="conteudo">
+    <label for="upload-foto" class="perfil-upload">
+      {% if user.picture %}
+        <img src=" {{user.picture.url}}" alt="Imagem do usuário">
+      {% else %}
+        <img src="{% static "global/images/icone_perfil.avif" %}" alt="Foto do usuário">
+      {% endif %}
+      <input type="file" id="upload-foto" accept="image/*" hidden />
+    </label>
+    <p><strong>{{user.first_name}} {{user.last_name}}</strong></p>
+  </div>  
+
+  <div class="alter-info-container"><h1 class="alter-info">Alterar Informações Pessoais</h1></div>
+  
+
+  <div class="form-group-container">
+
+    <div class="button-edit">
+      <a href="{% url "psyPage:logout" %}" class="button_logout_link" id="button_logout_link"><button class="button_logout-play" id="button-logout-play" type="button">Logout</button></a>
+      <button class="button-edit-play" id="button-edit-play" type="button">Editar</button>
+    </div>
+
+    
+
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{field.id_for_label}}">{{field.label}}</label>
+        {{field}}
+      </div>
+    {% endfor %}
+
+    <button class="button-salvar" type="submit">Salvar alterações</button>
+  </div>
+  
+</form>
+{% endblock page_content %}
+
+{% block js_plus %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const btnEditar = document.getElementById('button-edit-play');
+    const inputs = document.querySelectorAll('.form-edicao input, .form-edicao select, .form-edicao textarea');
+    const salvarBtn = document.querySelector('.button-salvar');
+    const btnLogout = document.getElementById('button_logout_link')
+
+    // Oculta o botão salvar no início
+    if (salvarBtn) salvarBtn.style.display = 'none';
+
+    let editando = false;
+
+    btnEditar.addEventListener('click', function () {
+      editando = !editando;
+
+      if (editando) {
+        // Modo edição ativado
+        inputs.forEach(input => input.removeAttribute('disabled'));
+        if (salvarBtn) salvarBtn.style.display = 'inline-block';
+        
+        btnLogout.style.display = 'none';
+        btnEditar.textContent = 'Cancelar';
+        btnEditar.style.backgroundColor = 'red';
+        btnEditar.style.color = 'white';
+      } else {
+        // Modo edição cancelado
+        inputs.forEach(input => input.setAttribute('disabled', 'disabled'));
+        if (salvarBtn) salvarBtn.style.display = 'none';
+        btnLogout.style.display = 'block';
+        btnEditar.textContent = 'Editar';
+        btnEditar.style.backgroundColor = ''; // ou defina uma cor padrão
+        btnEditar.style.color = '';
+      }
+    });
+  });
+</script>
+{% endblock js_plus %}

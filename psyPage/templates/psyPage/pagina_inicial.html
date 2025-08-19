@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem vindo a PsiDuck!</title>
+    <link rel="stylesheet" href="{% static 'global/css/tela_inicial.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+    <figure class="logo">
+        <img src="{% static 'global/images/logo_entrada.png' %}" class="logo_imagem"/>
+    </figure>
+    <main class="content">
+        <header class="title_header">
+            <h2>Seja Muito Bem-vindo!</h2>
+        </header>
+        <section class="content_group">
+            <section class="form_content">
+                <p class="inicial_info"><b>Para acessar a plataforma é necessário entrar com sua conta</b></p>
+                <p class="cadastro_info">Caso ainda não tenha uma conta, faça o cadastro: <a href="{% url 'psyPage:tela_cadastro' %}">Cadastre-se</a></p>
+            </section>
+            <section class="button_action">
+                <button class="button-select">
+                    <a href="{% url 'psyPage:tela_login'%}">Entrar</a>
+                </button>
+                <div class="divider">
+                    <span>
+                        OU
+                    </span>
+                </div>
+                
+                <button class="button-select2">
+                     <a href="{% url 'psyPage:tela_cadastro' %}" >Cadastre-se</a>
+                </button>
+            </section>         
+        </section>
+    </main>
+</body>
+</html>
